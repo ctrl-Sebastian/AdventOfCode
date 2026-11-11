@@ -7,33 +7,35 @@ bool enabled = true;
 
 bool isValidNumber(const string &str)
 {
-    if (str.empty() || str.size() > 3) return false; 
+    if (str.empty() || str.size() > 3)
+        return false;
     return all_of(str.begin(), str.end(), ::isdigit);
 }
-
 
 void analyze(string line)
 {
     int index = 0;
-    if (enabled) {
-        
-        while ((line.find("mul(", index)) != string::npos){
+    if (enabled)
+    {
+
+        while ((line.find("mul(", index)) != string::npos)
+        {
             int start = line.find("mul(", index) + 4;
             int end = line.find(")", start);
-            
+
             if (end == string::npos || end - start > 8)
             {
                 cerr << "Error: Closing parenthesis is too far from mul(" << endl;
-                index = start + 1; 
+                index = start + 1;
                 continue;
             }
 
             string numbers = line.substr(start, end - start);
             size_t commaPos = numbers.find(",");
-            if (commaPos == string::npos) 
+            if (commaPos == string::npos)
             {
                 cerr << "Error: Missing comma in mul(" << numbers << ")" << endl;
-                index = end + 1; 
+                index = end + 1;
                 continue;
             }
 
@@ -57,10 +59,7 @@ void analyze(string line)
 
             index = end + 1;
         }
-
-
     }
-
 }
 
 int main()
