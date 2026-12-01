@@ -16,23 +16,30 @@ Direction get_direction(char dir) {
         }
 }
 
+// solution to part 2 of day 1: 6738
+
 int move_dial(Direction dir, int amount, int &current_position) {
+        int internal_count = 0;
         if (dir == LEFT) {
                 current_position -= amount % 100;
+                internal_count += amount / 100;
                 if (current_position < 0) {
                         current_position += 100;
+                        internal_count += 1;
                 }
         } else {
                 current_position += amount % 100;
+                internal_count += amount / 100;
                 if (current_position >= 100) {
                         current_position -= 100;
                 }
+                if (current_position > 100) internal_count += 1;
         }
-        cout << "Current Position: " << current_position << endl;
         if (current_position == 0) {
-                return 1;
+                internal_count += 1;
         }
-        return 0;
+        cout << "move: " << (dir ? 'R' : 'L') << amount << " actually moved: " << amount % 100  << " | Current Position: " << current_position << " passed through zero: " << internal_count << endl;
+        return internal_count;
 }
 
 
