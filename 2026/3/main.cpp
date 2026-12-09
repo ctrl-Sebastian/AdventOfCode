@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int get_squares(vector<vector<char>> map, int posX, int posY)
+int get_squares(const vector<vector<char>>& map, int posX, int posY)
 {
 	int width = map.size();
 	int height = map[posX].size();
@@ -19,12 +19,6 @@ int get_squares(vector<vector<char>> map, int posX, int posY)
 	{
 		if (map[posX + i][posY] == '#' && map[posX][posY + i] == '#' && map[posX + i][posY + i] == '#')
 		{
-			cout << "counter: " << i << endl;
-			cout << " right top corner" << map[posX + i][posY] << endl;
-			cout << " left low corner" << map[posX][posY + i] << endl;
-			cout << " right low corner" << map[posX + i][posY + i] << endl;
-			cout << "----------------------------------------------------------------" << endl;
-
 			squareCounter++;
 		}
 	}
